@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minesweeper hint</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <span class="brand"></span>
+      <span class="title">Minesweeper hint</span>
+    </header>
+
+    <div class="row">
+      <span class="label">hints</span>
+      <button id="toggle" class="switch on" type="button" role="switch" aria-checked="true" aria-label="Toggle hints">
+        <span class="knob"></span>
+      </button>
+    </div>
+
+    <div class="row">
+      <span class="label">show safe</span>
+      <button id="safeToggle" class="switch on" type="button" role="switch" aria-checked="true" aria-label="Show safe cells">
+        <span class="knob"></span>
+      </button>
+    </div>
+
+    <div class="row">
+      <span class="label">show mine</span>
+      <button id="mineToggle" class="switch on" type="button" role="switch" aria-checked="true" aria-label="Show mine cells">
+        <span class="knob"></span>
+      </button>
+    </div>
+
+    <div class="row">
+      <span class="label">keybind</span>
+      <button id="keybind" class="keybind" type="button" title="Click, then press a key combination">Alt+Shift+S</button>
+    </div>
+
+    <div class="status" id="status">checking board…</div>
+    <div class="sub" id="sub"></div>
+
+    <div class="legend">
+      <span><i class="dot safe"></i>click</span>
+      <span><i class="dot mine"></i>flag</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

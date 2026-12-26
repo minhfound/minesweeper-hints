@@ -13,6 +13,8 @@ const mineEl = document.getElementById('mineToggle');
 const keyEl = document.getElementById('keybind');
 const statusEl = document.getElementById('status');
 const subEl = document.getElementById('sub');
+const badgeEl = document.getElementById('badge');
+const toggleLabelEl = document.getElementById('toggleLabel');
 
 const settings = Object.assign({}, DEFAULTS);
 let recording = false;
@@ -45,9 +47,18 @@ function syncSwitch(el, value) {
   el.setAttribute('aria-checked', value ? 'true' : 'false');
 }
 
+function syncToggle(value) {
+  syncSwitch(toggleEl, value);
+  if (toggleLabelEl) toggleLabelEl.textContent = value ? 'Enabled' : 'Disabled';
+}
+
+function setBadge(text) {
+  if (badgeEl) badgeEl.textContent = text;
+}
+
 function applySettings(next) {
   Object.assign(settings, next || {});
-  syncSwitch(toggleEl, settings.mshEnabled);
+  syncToggle(settings.mshEnabled);
   syncSwitch(safeEl, settings.mshShowSafe);
   syncSwitch(mineEl, settings.mshShowMine);
   if (!recording) keyEl.textContent = settings.mshKeyToggle || DEFAULTS.mshKeyToggle;
@@ -82,27 +93,32 @@ function comboIsUsable(combo) {
 }
 
 function renderNoGame() {
+  setBadge('Offline');
   statusEl.textContent = 'not on a minesweeper game';
   subEl.textContent = 'open minesweeper.online to start';
 }
 
 function renderState(state) {
   if (!state.enabled) {
+    setBadge('Off');
     statusEl.textContent = 'hints off';
     subEl.textContent = 'turn hints on to show dots';
     return;
   }
   if (!state.board) {
+    setBadge('Idle');
     statusEl.textContent = 'waiting for a board';
     subEl.textContent = 'open a game on minesweeper.online';
     return;
   }
   if (state.gameOver) {
+    setBadge('Over');
     statusEl.textContent = 'board finished';
     subEl.textContent = 'start a new game to resume';
     return;
   }
   if (state.empty) {
+    setBadge('Done');
     statusEl.textContent = 'board cleared';
     subEl.textContent = '';
     return;
@@ -114,12 +130,14 @@ function renderState(state) {
   const mineCount = state.mineCount || 0;
 
   if (!showSafe && !showMine) {
+    setBadge('Hidden');
     statusEl.textContent = 'dots hidden';
     subEl.textContent = 'turn on show safe or show mine';
     return;
   }
 
   if (safeCount || mineCount) {
+    setBadge('Live');
     const bits = [];
     if (showMine && mineCount) bits.push(mineCount + ' mine' + (mineCount === 1 ? '' : 's'));
     if (showSafe && safeCount) bits.push(safeCount + ' safe');
@@ -128,6 +146,7 @@ function renderState(state) {
     return;
   }
 
+  setBadge('Live');
   statusEl.textContent = state.inconsistent ? 'flag mismatch' : 'nothing forced';
   subEl.textContent = state.inconsistent ? 'check your flags' : 'no safe cell or mine is forced yet';
 }
@@ -167,7 +186,7 @@ async function refresh() {
 toggleEl.addEventListener('click', async function () {
   const next = !settings.mshEnabled;
   settings.mshEnabled = next;
-  syncSwitch(toggleEl, next);
+  syncToggle(next);
   await writeStorage({ mshEnabled: next });
   window.setTimeout(refresh, 120);
 });

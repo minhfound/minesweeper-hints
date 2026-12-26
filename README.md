@@ -1,5 +1,9 @@
 # Minesweeper hint
 
+<p align="center">
+  <img src="docs/popup.png" alt="Minesweeper hint popup" width="280">
+</p>
+
 A Chrome extension for [minesweeper.online](https://minesweeper.online/). It reads the board, solves what can be solved, and paints plain colored dots directly on the cells:
 
 | Dot | Meaning |
